@@ -42,7 +42,7 @@ class BrandController extends Controller
         ]);
         $brand->update($data);
 
-        return redirect()->route('admin.brands.index')->with('success', 'Merk berhasil diperbarui.');
+        return redirect()->route('admin.brands.index')->with('success', 'Merek berhasil diperbarui.');
     }
 
     public function destroy(Brand $brand)
