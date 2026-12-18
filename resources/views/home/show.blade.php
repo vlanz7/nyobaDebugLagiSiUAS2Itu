@@ -77,14 +77,15 @@
                     @else
                         <h5>Pesan Mobil Ini</h5>
                         @include('partials.errors')
-                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST">
+                        {{-- <form action="{{ route('buyer.orders.store', $car) }}" method="POST"> --}}
+                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="mb-2">
                                 <label class="form-label">No. HP / WhatsApp</label>
                                 <input type="text" name="phone" value="{{ old('phone', auth()->user()->phone) }}" class="form-control" required>
                             </div>
                             <div class="mb-2">
-                                <label class="form-label">Foto/scan KTP <small class="text-muted">(pdf/jpg/png, maks 2 MB)</small></label>
+                                <label class="form-label">Foto/scan KTP <small class="text-muted">(pdf/jpg/jpeg/png, maks 2 MB)</small></label>
                                 <input type="file" name="document" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
                             </div>
                             <div class="mb-3">

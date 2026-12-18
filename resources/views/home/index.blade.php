@@ -13,7 +13,7 @@
 
     {{-- BAB 6: fitur pencarian & filter --}}
     <form method="GET" action="{{ route('home') }}" class="d-flex flex-wrap gap-2">
-        <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari mobil / merek...">
+        <input type="text" name="q" value="{{ request('q') }}" class="form-control w-auto" placeholder="Cari mobil / merek...">
         <select name="merek" class="form-select w-auto">
             <option value="">Semua merek</option>
             @foreach ($brands as $brand)
@@ -33,9 +33,10 @@
     </form>
 </div>
 
-<div class="row g-4">
+<div class="row g-2">
     @forelse ($cars as $car)
-        <div class="col-sm-6 col-lg-3">
+        {{-- <div class="col-sm-3 col-lg-3"> --}}
+        <div class="col-4">
             <div class="card h-100 shadow-sm border-0">
                 <a href="{{ route('cars.show', $car) }}">
                     <img src="{{ $car->photo_url }}" class="card-img-top" alt="{{ $car->nama_lengkap }}" loading="lazy">
@@ -62,4 +63,5 @@
         </div>
     @endforelse
 </div>
+<div class="mt-3">{{ $cars->links() }}</div>
 @endsection
